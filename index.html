@@ -4,66 +4,96 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <script>
-        let clickCount = 0;
-
-        function incrementClickCount() {
-            clickCount++;
-            document.getElementById('clickCount').innerText = 'Click count: ' + clickCount;
-            if (clickCount === 10) {
-                alert('You have clicked the button 10 times! nice that you got started but still 9000 more clicks to go!');
-            }
-            if (clickCount === 100) {
-                alert('You have clicked the button 100 times! atlease that 1 percent of the way to 10000 clicks! but 100 still small so try harder');
-            }
-            if (clickCount === 200) {
-                alert('You have clicked the button 200 times! and you are still not even 10 percent of the way to 10000 clicks!');
-            }
-            if (clickCount === 500) {
-                alert('you clicked the button 500 times! now were starting to get somewhere but still 9500 more clicks to go! keep going!');
-            }
-            if (clickCount === 1000) {
-                alert('You have clicked the button 1000 times! now you are 1/10 of the way to 10000 clicks! if you keep going at this pace you will never reach 10000 clicks! so pick up the pace and click faster!');
-            }
-            if (clickCount === 2000) {
-                alert("you have clicked the button 2000 times and there 8000 more clicks to go! so pick up the pace and click faster!");
-            }
-            if (clickCount === 5000) {
-                alert('You have clicked the button 5000 times! your already halfway to 10000 clicks! but your not there so try harder');
-            }
-            if (clickCount === 10000) {
-                alert("here time for the reward message since you reach 10000 clicks i have to tell you to! go outside and touch grass! why did you click a button 10000 times? that is litraly jobless activity! do something productive with your life!");
-            }
-        }
-    </script>
     <style>
         body {
             font-family: Arial, sans-serif;
             text-align: center;
             padding: 50px;
-            background-color: #f0f0f0;
+            background-color: #03f7ff;
         }
-
+        .click_counter {
+            margin-top: 20px;
+            margin-left: -700px;
+        }
         button {
             padding: 10px 20px;
             font-size: 16px;
             cursor: pointer;
+            margin-right: 90px;
         }
         button:hover {
             transform: scale(1.05);
             transition: transform 0.3s;
         }
-
+        div.flexbox {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        div.shop {
+            padding: 20px;
+            border: 2px solid #000000;
+            border-radius: 10px;
+            background-color: #fff;
+            display: inline-block;
+            height: 500px;
+            width: 400px;
+            margin-top: -50px;
+            margin-right: -500px;
+        }
+        h1 {
+            font-size: 36px;
+            margin-right: 400px;
+            margin-left: -200px;
+            margin-top: -250px}
         p {
             font-size: 18px;
-            margin-top: 20px;
+            margin-bottom: 150px;
+            margin-left: -500px;
+            margin-right: -90px;
         }
     </style>
+    <script>
+        let clickValue = 1; // Initial click value
+        let clickCount = 0;
+
+        function incrementClickCount(amount) {
+            clickCount += amount;
+            document.getElementById("clickCount").innerText = "score: " + clickCount;
+        }
+
+        function buyClick() {
+            if (clickCount >= 10) {
+                clickCount -= 10;
+                clickValue += 1; // Increase click value by 1 for each purchase
+                document.getElementById("clickCount").innerText = "score: " + clickCount;
+            } else {
+                alert("Not enough points to buy a click!");
+            }
+        }
+        function updateClickValue() {
+            alert("You get " + clickValue + " clicks per click!");
+        }
+
+    </script>
 </head>
 <body>
-    <h1>Button Clicker where the more you click you unlock secret messages and the goal is to click 10000 times!</h1>
-    <button onclick="incrementClickCount()" id="clickButton">Click Me!</button>
-    <p id="clickCount">Click count: 0</p>
-    
+    <div class = "flexbox">
+    <u>
+    <h1>Clicker Game</h1>
+    </u>
+    <p id = clickCount>score: 0</p>
+    <button onclick="incrementClickCount(clickValue)">Click me!</button>
+    <div class = "shop"><h2>
+        <u>
+        welcome to the Clicker shop
+        </u>
+    </h2>
+    <button onclick="buyClick()">buy 1 click for 10 points</button>
+   </div>
+   <div class = "click_counter">
+   <button onclick="updateClickValue()">Click me to see how much click you get per click</button>
+</div>
+    </div>
 </body>
 </html>
